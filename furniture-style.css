@@ -1,0 +1,309 @@
+/* ==========================================================================
+  Premium Wooden Furniture Styles
+   ========================================================================== */
+
+/* --- Variables & Theme --- */
+:root {
+    /* Earthy, Wood-inspired Palette */
+    --color-primary: #5c4033;
+    /* Dark Wood / Mahogany */
+    --color-secondary: #8b5a2b;
+    /* Oak / Walnut accent */
+    --color-accent: #c19a6b;
+    /* Light wood accent */
+
+    --bg-light: #fdfbf7;
+    /* Off-white / Cream for backgrounds */
+    --bg-dark: #2c2520;
+    /* Very dark brown/charcoal */
+    --bg-footer: #1a1613;
+    /* Even darker for footer */
+
+    --text-dark: #332d29;
+    --text-light: #f8f6f0;
+    --text-muted: #8c827a;
+
+    /* Typography */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Lato', sans-serif;
+}
+
+/* --- Base Styles --- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+}
+
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+.tracking-wider {
+    letter-spacing: 0.1em;
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+.bg-darker {
+    background-color: var(--bg-dark);
+}
+
+.bg-footer {
+    background-color: var(--bg-footer);
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+/* Bootstrap Overrides */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+}
+
+.btn-outline-dark {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.bg-primary {
+    background-color: var(--color-primary) !important;
+}
+
+.text-primary {
+    color: var(--color-primary) !important;
+}
+
+/* --- Navigation --- */
+.custom-nav {
+    background-color: rgba(253, 251, 247, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(92, 64, 51, 0.1);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.custom-nav.scrolled {
+    padding: 10px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+    color: var(--color-primary) !important;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: var(--text-dark) !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 15px;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-primary) !important;
+}
+
+.nav-icon {
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icon:hover {
+    color: var(--color-secondary);
+}
+
+/* --- Hero Section --- */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(26, 22, 19, 0.8) 0%, rgba(26, 22, 19, 0.4) 50%, rgba(26, 22, 19, 0) 100%);
+}
+
+.hero-section h1 {
+    line-height: 1.1;
+}
+
+/* --- Categories Section --- */
+.divider {
+    height: 2px;
+    width: 80px;
+    background-color: var(--color-primary);
+}
+
+.category-card {
+    border-radius: 4px;
+}
+
+.category-card img {
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%);
+}
+
+/* --- Products Section --- */
+.view-all-link {
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.view-all-link:hover {
+    color: var(--color-primary) !important;
+    border-bottom-color: var(--color-primary);
+}
+
+.product-card {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-img-wrapper {
+    overflow: hidden;
+}
+
+.product-img-wrapper img {
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.03);
+}
+
+.product-action {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-action {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Craftsmanship / Footer --- */
+.text-hover-white:hover {
+    color: white !important;
+}
+
+/* --- Animations --- */
+.fade-up-anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up-anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Cart Offcanvas Customization --- */
+.offcanvas {
+    border-left: none;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cart-item-remove {
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.cart-item-remove:hover {
+    color: var(--bg-dark);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .hero-overlay {
+        background: rgba(26, 22, 19, 0.6);
+        /* Even overlay for mobile readability */
+    }
+
+    .product-action {
+        opacity: 1;
+        /* Always visible on mobile */
+        transform: translateY(0);
+        position: relative;
+        background: transparent;
+        padding: 10px 0 0 0 !important;
+    }
+
+    .product-action .btn {
+        background-color: var(--color-primary);
+        color: white;
+    }
+}

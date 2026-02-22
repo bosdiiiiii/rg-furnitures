@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RG FURNITURES | Premium Wooden Furniture</title>
+    <meta name="description"
+        content="Handcrafted, premium fully wooden furniture including chairs, tables, and doors. No other materials used.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="furniture-style.css">
+</head>
+
+<body>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3 z-3">
+        <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fa-solid fa-check-circle me-2"></i> Item added to your cart!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-nav" id="navbar">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold fs-3" href="#home">RG FURNITURES.</a>
+
+            <!-- Mobile Cart Button -->
+            <button class="navbar-toggler custom-toggler border-0 ms-auto me-2" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#cartOffcanvas">
+                <div class="position-relative">
+                    <i class="fa-solid fa-shopping-bag fs-5 text-dark"></i>
+                    <span
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count"
+                        style="font-size: 0.6rem;">
+                        0
+                    </span>
+                </div>
+            </button>
+
+            <button class="navbar-toggler custom-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-5 text-dark"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categories">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#craft">Craftsmanship</a></li>
+                </ul>
+                <div class="d-none d-lg-flex align-items-center gap-3">
+                    <a href="#" class="nav-icon"><i class="fa-regular fa-user"></i></a>
+                    <a href="#" class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <div class="position-relative">
+                            <i class="fa-solid fa-shopping-bag"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count"
+                                style="font-size: 0.6rem;">
+                                0
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title font-serif fw-bold" id="cartOffcanvasLabel">Your Cart (<span
+                    class="cart-total-items text-primary">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column h-100">
+            <!-- Empty Cart State -->
+            <div id="emptyCartMessage" class="text-center my-auto">
+                <i class="fa-solid fa-bag-shopping fs-1 text-muted mb-3 opacity-50"></i>
+                <h5 class="font-serif">Your cart is empty</h5>
+                <p class="text-muted small">Looks like you haven't added any premium wood to your cart yet.</p>
+                <button class="btn btn-outline-dark mt-3" data-bs-dismiss="offcanvas"
+                    onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">Start
+                    Shopping</button>
+            </div>
+
+            <!-- Items Container (Hidden initially) -->
+            <div id="cartItemsContainer" class="d-none flex-grow-1 overflow-auto pe-2">
+                <!-- Items will be injected here via JS -->
+            </div>
+
+            <div class="mt-auto pt-3 border-top bg-white">
+                <div class="d-flex justify-content-between mb-3 fw-bold fs-5">
+                    <span>Total:</span>
+                    <span>$<span id="cartTotalAmount">0.00</span></span>
+                </div>
+                <button class="btn btn-primary w-100 py-3 fw-bold" id="checkoutBtn" disabled>Proceed to
+                    Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section position-relative vh-100 d-flex align-items-center">
+        <!-- Background Image -->
+        <div class="hero-bg position-absolute w-100 h-100 top-0 start-0">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                alt="Premium wooden furniture" class="w-100 h-100 object-fit-cover">
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="container position-relative z-1">
+            <div class="row">
+                <div class="col-lg-7 col-md-9 text-white fade-up-anim">
+                    <span
+                        class="small text-uppercase tracking-wider fw-bold text-accent mb-3 d-inline-block">Masterfully
+                        Crafted</span>
+                    <h1 class="display-2 font-serif fw-bold mb-4">Nature's Elegance in Your Home.</h1>
+                    <p class="lead mb-5 text-white-50 fs-4 fw-light">Discover our collection of solid, fully wooden
+                        chairs, tables, and doors built to last generations. We use <strong>100% pure
+                            wood</strong>—absolutely no other materials.</p>
+                    <a href="#shop"
+                        class="btn btn-primary btn-lg px-5 py-3 me-3 text-uppercase fw-bold tracking-wider rounded-0">Shop
+                        Collection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="section-padding bg-light">
+        <div class="container border-top border-dark-subtle pt-5">
+            <div class="text-center mb-5 fade-up-anim">
+                <h2 class="display-5 font-serif fw-bold text-dark">Shop by Category</h2>
+                <div class="divider mx-auto bg-primary opacity-75"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Chairs -->
+                <div class="col-md-4 fade-up-anim" style="transition-delay: 0.1s;">
+                    <a href="#shop"
+                        class="category-card d-block position-relative overflow-hidden text-decoration-none">
+                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Wooden Chairs" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                        <div class="category-overlay d-flex align-items-end p-4">
+                            <div>
+                                <h3 class="font-serif text-white mb-1">Chairs</h3>
+                                <span
+                                    class="text-white-50 text-uppercase tracking-wider small bg-dark bg-opacity-50 px-2 py-1">View
+                                    Collection</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Tables -->
+                <div class="col-md-4 fade-up-anim" style="transition-delay: 0.2s;">
+                    <a href="#shop"
+                        class="category-card d-block position-relative overflow-hidden text-decoration-none">
+                        <img src="https://images.unsplash.com/photo-1577140917170-285929fb55b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Wooden Tables" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                        <div class="category-overlay d-flex align-items-end p-4">
+                            <div>
+                                <h3 class="font-serif text-white mb-1">Tables</h3>
+                                <span
+                                    class="text-white-50 text-uppercase tracking-wider small bg-dark bg-opacity-50 px-2 py-1">View
+                                    Collection</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Doors & Storage -->
+                <div class="col-md-4 fade-up-anim" style="transition-delay: 0.3s;">
+                    <a href="#shop"
+                        class="category-card d-block position-relative overflow-hidden text-decoration-none">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Wooden Doors" class="img-fluid w-100 object-fit-cover" style="height: 400px;">
+                        <div class="category-overlay d-flex align-items-end p-4">
+                            <div>
+                                <h3 class="font-serif text-white mb-1">Doors & Entry</h3>
+                                <span
+                                    class="text-white-50 text-uppercase tracking-wider small bg-dark bg-opacity-50 px-2 py-1">View
+                                    Collection</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Shop Section -->
+    <section id="shop" class="section-padding bg-white">
+        <div class="container">
+            <div
+                class="d-flex justify-content-between align-items-end mb-5 border-bottom border-dark-subtle pb-3 fade-up-anim">
+                <div>
+                    <h2 class="display-5 font-serif fw-bold text-dark mb-0">Featured Pieces</h2>
+                </div>
+                <a href="#"
+                    class="text-dark text-uppercase tracking-wider small fw-bold text-decoration-none view-all-link">View
+                    All <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+
+            <div class="row g-4 pt-2">
+                <!-- Product 1 -->
+                <div class="col-lg-3 col-md-6 fade-up-anim" style="transition-delay: 0.1s;">
+                    <div class="product-card">
+                        <div class="product-img-wrapper position-relative bg-light mb-3">
+                            <span
+                                class="badge bg-dark text-white position-absolute top-0 start-0 m-3 z-1">Bestseller</span>
+                            <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Walnut Dining Head Chair" class="img-fluid w-100 object-fit-cover"
+                                style="height: 350px;">
+                            <div class="product-action position-absolute bottom-0 w-100 p-3 text-center">
+                                <button class="btn btn-dark w-100 rounded-0 add-to-cart-btn" data-id="1"
+                                    data-name="Walnut Dining Chair" data-price="249.00"
+                                    data-img="https://images.unsplash.com/photo-1592078615290-033ee584e267">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                        <div class="product-info text-center">
+                            <p class="text-muted small text-uppercase tracking-wider mb-1">Chairs</p>
+                            <h4 class="font-serif fs-5 mb-2"><a href="#" class="text-dark text-decoration-none">Walnut
+                                    Dining Chair</a></h4>
+                            <p class="text-primary fw-bold mb-0">$249.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-lg-3 col-md-6 fade-up-anim" style="transition-delay: 0.2s;">
+                    <div class="product-card">
+                        <div class="product-img-wrapper position-relative bg-light mb-3">
+                            <img src="https://images.unsplash.com/photo-1533090368676-1fd25485ce69?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Oak Coffee Table" class="img-fluid w-100 object-fit-cover" style="height: 350px;">
+                            <div class="product-action position-absolute bottom-0 w-100 p-3 text-center">
+                                <button class="btn btn-dark w-100 rounded-0 add-to-cart-btn" data-id="2"
+                                    data-name="Oak Coffee Table" data-price="489.00"
+                                    data-img="https://images.unsplash.com/photo-1533090368676-1fd25485ce69">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                        <div class="product-info text-center">
+                            <p class="text-muted small text-uppercase tracking-wider mb-1">Tables</p>
+                            <h4 class="font-serif fs-5 mb-2"><a href="#" class="text-dark text-decoration-none">Solid
+                                    Oak Coffee Table</a></h4>
+                            <p class="text-primary fw-bold mb-0">$489.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-lg-3 col-md-6 fade-up-anim" style="transition-delay: 0.3s;">
+                    <div class="product-card">
+                        <div class="product-img-wrapper position-relative bg-light mb-3">
+                            <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Ash Wood Stool" class="img-fluid w-100 object-fit-cover" style="height: 350px;">
+                            <div class="product-action position-absolute bottom-0 w-100 p-3 text-center">
+                                <button class="btn btn-dark w-100 rounded-0 add-to-cart-btn" data-id="3"
+                                    data-name="Ash Wood Bar Stool" data-price="189.00"
+                                    data-img="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                        <div class="product-info text-center">
+                            <p class="text-muted small text-uppercase tracking-wider mb-1">Chairs</p>
+                            <h4 class="font-serif fs-5 mb-2"><a href="#" class="text-dark text-decoration-none">Ash Wood
+                                    Bar Stool</a></h4>
+                            <p class="text-primary fw-bold mb-0">$189.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-3 col-md-6 fade-up-anim" style="transition-delay: 0.4s;">
+                    <div class="product-card">
+                        <div class="product-img-wrapper position-relative bg-light mb-3">
+                            <span class="badge bg-primary text-white position-absolute top-0 start-0 m-3 z-1">New</span>
+                            <img src="https://images.unsplash.com/photo-1617806118233-18e1c0945594?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Mahogany Side Table" class="img-fluid w-100 object-fit-cover"
+                                style="height: 350px;">
+                            <div class="product-action position-absolute bottom-0 w-100 p-3 text-center">
+                                <button class="btn btn-dark w-100 rounded-0 add-to-cart-btn" data-id="4"
+                                    data-name="Mahogany Side Table" data-price="329.00"
+                                    data-img="https://images.unsplash.com/photo-1617806118233-18e1c0945594">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                        <div class="product-info text-center">
+                            <p class="text-muted small text-uppercase tracking-wider mb-1">Tables</p>
+                            <h4 class="font-serif fs-5 mb-2"><a href="#" class="text-dark text-decoration-none">Mahogany
+                                    Side Table</a></h4>
+                            <p class="text-primary fw-bold mb-0">$329.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship Section (Splitscreen) -->
+    <section id="craft" class="bg-darker text-white">
+        <div class="container-fluid p-0">
+            <div class="row g-0">
+                <div class="col-lg-6 position-relative">
+                    <img src="https://images.unsplash.com/photo-1622372736561-1c390cb3347f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Woodworking Craftsmanship" class="w-100 h-100 object-fit-cover min-vh-50">
+                </div>
+                <div class="col-lg-6 d-flex align-items-center">
+                    <div class="p-5 p-lg-12 fade-up-anim">
+                        <span class="small text-uppercase tracking-wider fw-bold text-accent mb-3 d-inline-block">The
+                            Process</span>
+                        <h2 class="display-5 font-serif fw-bold mb-4">Crafted with Patience & Precision.</h2>
+                        <p class="lead text-white-50 mb-4 fw-light">We believe that true quality takes time. Every piece
+                            of furniture is handcrafted by master artisans using sustainably sourced, solid hardwood.
+                            <strong>No metal, no plastic, no veneers, no shortcuts—just 100% pure wood.</strong>
+                        </p>
+                        <p class="text-white-50 mb-5">From the initial selection of the grain to the final hand-rubbed
+                            oil finish, we ensure that the natural beauty and strength of the wood are preserved
+                            perfectly.</p>
+                        <a href="#"
+                            class="btn btn-outline-light rounded-0 px-4 py-3 text-uppercase tracking-wider fw-bold">Read
+                            Our Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & Footer -->
+    <footer class="bg-footer text-white pt-5">
+        <div class="container pt-5 pb-4 border-bottom border-secondary">
+            <div class="row gy-5">
+                <div class="col-lg-4 col-md-6 pe-lg-5">
+                    <h3 class="font-serif fw-bold fs-3 mb-4">RG FURNITURES.</h3>
+                    <p class="text-white-50 mb-4">Premium, solid wood furniture crafted to become the heritage pieces of
+                        tomorrow. Sustainably sourced, locally made, and 100% purely wooden.</p>
+                    <div class="mb-4">
+                        <i class="fa-solid fa-location-dot me-2 text-primary"></i>
+                        <span class="text-white-50">Kerala, Kannur</span>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white-50 text-hover-white fs-5"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-white-50 text-hover-white fs-5"><i
+                                class="fa-brands fa-pinterest"></i></a>
+                        <a href="#" class="text-white-50 text-hover-white fs-5"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="font-serif mb-4">Shop</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none text-hover-white">All
+                                Products</a></li>
+                        <li class="mb-2"><a href="#"
+                                class="text-white-50 text-decoration-none text-hover-white">Chairs</a></li>
+                        <li class="mb-2"><a href="#"
+                                class="text-white-50 text-decoration-none text-hover-white">Tables</a></li>
+                        <li class="mb-2"><a href="#"
+                                class="text-white-50 text-decoration-none text-hover-white">Doors</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="font-serif mb-4">Support</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fa-solid fa-envelope me-2 text-primary"></i>
+                            <a href="mailto:gangadaranmv@gmail.com"
+                                class="text-white-50 text-decoration-none text-hover-white"
+                                style="word-break: break-all;">gangadaranmv@gmail.com</a>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fa-solid fa-phone me-2 text-primary"></i>
+                            <a href="tel:9797972009"
+                                class="text-white-50 text-decoration-none text-hover-white">9797972009</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none text-hover-white">Wood
+                                Care</a></li>
+                        <li class="mb-2"><a href="#"
+                                class="text-white-50 text-decoration-none text-hover-white">Shipping Policy</a></li>
+                        <li class="mb-2"><a href="#"
+                                class="text-white-50 text-decoration-none text-hover-white">Returns</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="font-serif mb-4">Join Our Mailing List</h5>
+                    <p class="text-white-50 mb-4">Subscribe for updates on new collections and exclusive offers.</p>
+                    <form class="d-flex" id="newsletterForm">
+                        <input type="email"
+                            class="form-control bg-transparent border-secondary text-white rounded-0 shadow-none px-3"
+                            placeholder="Email Address" required>
+                        <button class="btn btn-primary rounded-0 px-4 fw-bold text-uppercase tracking-wider"
+                            type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="container text-center py-4">
+            <p class="text-white-50 small mb-0">&copy; <span id="year"></span> RG FURNITURES. All rights
+                reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="furniture-script.js"></script>
+</body>
+
+</html>
